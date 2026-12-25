@@ -1,5 +1,7 @@
 # sql-review-toolkit
 
+[![CI](https://github.com/suhani-kumar/sql-review-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/suhani-kumar/sql-review-toolkit/actions/workflows/ci.yml)
+
 Static analysis of SQL embedded in Python, with severity-rated findings and cautious rewrite recommendations.
 
 `sql-review` reads a Python file, finds the SQL inside it, and writes a Markdown (or JSON) report. For each query, the report gives the source location, the original SQL, and findings with evidence, severity, and confidence. It also lists the context it could not see. The input file is parsed with Python's `ast` module and is never imported or executed. Everything runs locally and needs no API keys.
@@ -81,9 +83,11 @@ The rewrite is printed by sqlglot, so comments and formatting are lost and some 
 
 ## Installation
 
-Requires Python ≥ 3.11. Verified locally on Python 3.14.8 with sqlglot 30.35.0, pytest 9.2.0, duckdb 2.0.1, and ruff 0.17.6. CI is configured for Python 3.11 (the minimum) and 3.14 but has not run yet.
+Requires Python ≥ 3.11. Verified locally on Python 3.14.8 with sqlglot 30.35.0, pytest 9.2.0, duckdb 2.0.1, and ruff 0.17.6. CI runs on Python 3.11 (the minimum) and 3.14; the first run passed on both on 2026-12-25.
 
 ```bash
+git clone https://github.com/suhani-kumar/sql-review-toolkit.git
+cd sql-review-toolkit
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"      # runtime dependency is sqlglot; dev adds pytest, duckdb, and ruff
@@ -268,7 +272,7 @@ The script runs the documented example commands and checks each **exact** exit c
 - a missing baseline, a non-Python baseline, and option misuse each exit 2;
 - the single-file examples exit 0 and 1.
 
-Requiring the exact code and the marker means a crash (3) or a usage error (2) cannot satisfy a check that expects 1. This was confirmed by running the script against stand-in commands that always exit 3, or always exit 1: both made it fail. The script also runs locally: `bash scripts/ci_examples.sh`. The workflow itself has not run on GitHub yet, because nothing has been pushed.
+Requiring the exact code and the marker means a crash (3) or a usage error (2) cannot satisfy a check that expects 1. This was confirmed by running the script against stand-in commands that always exit 3, or always exit 1: both made it fail. The script also runs locally: `bash scripts/ci_examples.sh`.
 
 ## Limitations
 

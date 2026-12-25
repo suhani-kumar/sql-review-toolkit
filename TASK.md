@@ -1,6 +1,6 @@
 # TASK.md
 
-## Implemented (v0.1.0, uncommitted)
+## Implemented (v0.1.0, on GitHub `main`, repo private)
 - Single-file CLI (output unchanged byte for byte) and `--baseline` revision comparison.
 - Ambiguous matches give undetermined findings, under the `--on-uncertain fail|report` policy (default `fail`).
 - Exit codes 0/1/2/3. Unknown `--dialect` and unwritable `-o` now exit 2; internal errors exit 3.
@@ -13,9 +13,8 @@
 - Fresh venv installs (`.[dev]` and plain `.`) work; `pip check` clean.
 - Comparison example: 1 ambiguous revised, 2 ambiguous baseline; findings 2 introduced, 1 resolved, 2 persisting, 1 undetermined.
 
-## Not yet verified
-- The GitHub Actions workflow has not run (nothing pushed).
-- Python 3.11 (the declared minimum since 2026-12-25) has not been tested locally; CI will be the first run.
+## Verified 2026-12-25
+- GitHub Actions: first run passed on Python 3.11 and 3.14 (tests, ruff, example checks).
 
 ## Limitations
 - Static analysis; only Snowflake is tested.
