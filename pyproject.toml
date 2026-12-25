@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-review-toolkit"
+version = "0.1.0"
+description = "Static analysis of SQL embedded in Python, with severity-rated findings and cautious rewrite recommendations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["sqlglot>=30.35,<31"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "duckdb>=1.1"]
+dev = ["pytest>=8", "duckdb>=1.1", "ruff>=0.17,<0.18"]
+
+[project.scripts]
+sql-review = "sql_review.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+# Verified rule set: pyflakes (F) and pycodestyle errors/warnings (E, W); line length is not enforced.
+select = ["E", "F", "W"]
+ignore = ["E501"]
