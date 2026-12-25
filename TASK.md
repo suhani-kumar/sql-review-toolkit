@@ -16,6 +16,11 @@
 ## Verified 2026-12-25
 - GitHub Actions: first run passed on Python 3.11 and 3.14 (tests, ruff, example checks).
 
+## README rework (2026-12-25, uncommitted)
+- README shortened to a landing page; detail moved to `docs/cli.md`, `docs/rules.md`, `docs/comparing-revisions.md`, `docs/design.md`.
+- Added `examples/demo/` and `docs/assets/demo.svg`, generated from a real run by `scripts/render_demo.py`.
+- Next, on GitHub: description, topics, social preview, `v0.1.0` release, make public.
+
 ## Limitations
 - Static analysis; only Snowflake is tested.
 - Similarity is length-sensitive: some real edits score 0.74–0.79.

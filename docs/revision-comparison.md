@@ -1,6 +1,6 @@
 # Spec: Revision comparison
 
-Status: implemented in `src/sql_review/compare.py` and `compare_report.py`. The README describes the actual behavior.
+Status: implemented in `src/sql_review/compare.py` and `compare_report.py`. [comparing-revisions.md](comparing-revisions.md) describes the actual behavior.
 
 ## Implementation differences from this spec
 - **Fail option:** with `--baseline`, `--fail-on` applies to introduced findings and newly unanalyzed queries. There is no separate `--fail-on-new` option. The similarity threshold is set with `--similarity-threshold`.

@@ -29,7 +29,7 @@ SQL_REVIEW=.venv/bin/sql-review bash scripts/ci_examples.sh  # exact exit codes,
 - Preserve existing CLI arguments, output, and exit codes (0 ok, 1 fail-on, 2 bad input/args, 3 internal error) unless the task explicitly changes them.
 - Report unparseable, unsupported, or dynamic SQL as not analyzed, never as clean.
 - Claim nothing about table size, indexes, plans, or runtime performance without evidence.
-- If example output changes, regenerate `examples/*/REPORT.md` and the README summaries.
+- If example output changes, regenerate `examples/*/REPORT.md`, `docs/assets/demo.svg` (`scripts/render_demo.py`), and the summaries in `docs/rules.md` and `docs/comparing-revisions.md`.
 - "Resolved" means a rule stopped firing; never claim correctness or speed.
 
 ## Working method
